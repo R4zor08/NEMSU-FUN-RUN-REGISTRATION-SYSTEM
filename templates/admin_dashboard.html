@@ -1,0 +1,2022 @@
+{% extends 'base.html' %}
+
+{% block title %}NEMSU Fun Run - Admin Dashboard{% endblock %}
+
+{% block head %}
+<style>
+    body {
+        background-color: #080f1e;
+        color: white;
+    }
+    
+    .sidebar {
+        width: 240px;
+        background-color: #0f172a;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        transition: all 0.3s;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .sidebar-header {
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        height: 90px;
+    }
+    
+    .sidebar-header img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+    }
+    
+    .sidebar-menu {
+        padding: 1.5rem 0;
+    }
+    
+    .sidebar-item {
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.7);
+        transition: all 0.2s;
+        margin-bottom: 0.25rem;
+        border-left: 3px solid transparent;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+    
+    .sidebar-item:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: white;
+    }
+    
+    .sidebar-item.active {
+        background-color: rgba(59, 130, 246, 0.2);
+        color: white;
+        border-left: 3px solid #3b82f6;
+    }
+    
+    .sidebar-icon {
+        width: 20px;
+        text-align: center;
+        margin-right: 0.75rem;
+        font-size: 1rem;
+    }
+    
+    .main-content {
+        margin-left: 240px;
+        padding: 1.5rem 2rem;
+        min-height: 100vh;
+    }
+    
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    
+    .search-box {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 0.375rem;
+        padding: 0.5rem 1rem;
+        background-color: #1f2937;
+        border: 1px solid #374151;
+        color: white;
+    }
+    
+    .search-box::placeholder {
+        color: #9ca3af;
+    }
+    
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .theme-toggle, .notifications-btn, .profile-btn {
+        background: transparent;
+        border: none;
+        color: white;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    
+    .theme-toggle:hover, .notifications-btn:hover {
+        background-color: #1f2937;
+    }
+    
+    .profile-btn {
+        width: 40px;
+        height: 40px;
+        overflow: hidden;
+    }
+    
+    .profile-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+    
+    .stat-card {
+        border-radius: 0.5rem;
+        background-color: #1f2937;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+    
+    .stat-label {
+        color: #9ca3af;
+        font-size: 0.875rem;
+    }
+    
+    .stat-trend {
+        font-size: 0.875rem;
+    }
+    
+    .trend-up {
+        color: #10b981;
+    }
+    
+    .trend-down {
+        color: #ef4444;
+    }
+    
+    .chart-card {
+        background-color: #1f2937;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .chart-header {
+        margin-bottom: 1rem;
+    }
+    
+    .chart-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+    
+    .chart-description {
+        font-size: 0.875rem;
+        color: #9ca3af;
+    }
+    
+    .chart-container {
+        height: 300px;
+        width: 100%;
+    }
+    
+    .tab-nav {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .tab-button {
+        padding: 0.75rem 1rem;
+        background: transparent;
+        border: none;
+        color: #9ca3af;
+        font-weight: 500;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: all 0.2s;
+    }
+    
+    .tab-button.active {
+        color: white;
+        border-bottom: 2px solid #3b82f6;
+    }
+    
+    .tab-button:hover:not(.active) {
+        color: white;
+    }
+    
+    .export-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: #1f2937;
+        border: 1px solid #374151;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    
+    .export-btn:hover {
+        background-color: #2d3748;
+        border-color: #4b5563;
+    }
+    
+    .action-btn {
+        background: transparent;
+        border: none;
+        color: #9ca3af;
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 0.25rem;
+        transition: all 0.2s ease;
+    }
+    
+    .action-btn:hover {
+        color: white;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .data-table th {
+        text-align: left;
+        padding: 1rem;
+        font-weight: 500;
+        color: #9ca3af;
+        border-bottom: 1px solid #374151;
+    }
+    
+    .data-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #374151;
+    }
+    
+    .badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+    }
+    
+    .badge-paid {
+        background-color: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+    }
+    
+    .badge-pending {
+        background-color: rgba(245, 158, 11, 0.2);
+        color: #f59e0b;
+    }
+    
+    .badge-distributed {
+        background-color: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+    }
+    
+    .action-menu {
+        position: absolute;
+        right: 1.5rem;
+        background-color: #1f2937;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.375rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 50;
+        min-width: 150px;
+    }
+    
+    .action-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        width: 100%;
+        text-align: left;
+        color: white;
+        background: none;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: background-color 0.2s;
+    }
+    
+    .action-menu-item:last-child {
+        border-bottom: none;
+    }
+    
+    .action-menu-item:hover {
+        background-color: rgba(59, 130, 246, 0.2);
+    }
+    
+    .action-menu-item.delete-btn:hover {
+        background-color: rgba(239, 68, 68, 0.2);
+    }
+    
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    
+    .modal-content {
+        background-color: #0f172a;
+        border-radius: 0.5rem;
+        max-width: 500px;
+        width: 100%;
+        color: white;
+    }
+    
+    .modal-header {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .modal-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    
+    .modal-close {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: 1.25rem;
+    }
+    
+    .modal-body {
+        padding: 1.5rem;
+    }
+    
+    .form-input {
+        background-color: #1f2937;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 0.375rem;
+    }
+    
+    .download-button {
+        display: block;
+        width: 100%;
+        background-color: #3b82f6;
+        color: white;
+        padding: 0.75rem 1rem;
+        border-radius: 0.375rem;
+        text-align: center;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s ease;
+        font-size: 0.95rem;
+    }
+    
+    .download-button:hover {
+        background-color: #2563eb;
+    }
+    
+    .btn-secondary {
+        background-color: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+    }
+    
+    .btn-secondary:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .btn-danger {
+        background-color: #ef4444;
+        border: none;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+    }
+    
+    .btn-danger:hover {
+        background-color: #dc2626;
+    }
+    
+    .notification-toast {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        background-color: #0f172a;
+        border-radius: 0.375rem;
+        border-left: 4px solid #10b981;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 1rem 1.5rem;
+        z-index: 100;
+        min-width: 300px;
+        animation: slideInRight 0.3s ease;
+    }
+    
+    .notification-toast.error {
+        border-left-color: #ef4444;
+    }
+    
+    .notification-content {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .hidden {
+        display: none !important;
+    }
+    
+    .action-menu.hidden {
+        display: none !important;
+    }
+    
+    /* Toggle switch styles */
+    .toggle__line {
+        transition: background-color 0.3s ease;
+    }
+    
+    .toggle__dot {
+        transition: all 0.3s ease;
+    }
+    
+    input:checked ~ .toggle__dot {
+        transform: translateX(100%);
+        background-color: #3b82f6;
+    }
+    
+    input:not(:checked) ~ .toggle__dot {
+        background-color: #6b7280;
+    }
+    
+    /* Settings tabs */
+    .settings-tab {
+        padding: 1rem 1.25rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        position: relative;
+        font-size: 0.95rem;
+    }
+    
+    .settings-tab.active {
+        color: #3b82f6;
+        border-bottom: 2px solid #3b82f6;
+    }
+    
+    .settings-tab:not(.active) {
+        color: #9ca3af;
+    }
+    
+    .settings-tab:hover:not(.active) {
+        color: #e5e7eb;
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Sidebar -->
+<aside class="sidebar">
+        <div class="sidebar-header">
+        <img src="{{ url_for('static', filename='images/nemsu logo.jpg') }}" alt="NEMSU Logo">
+        <h1 class="text-xl font-semibold">NEMSU Fun Run</h1>
+        </div>
+        <nav class="sidebar-menu">
+        <a href="javascript:void(0)" class="sidebar-item active" data-tab="overview">
+            <span class="sidebar-icon"><i class="fas fa-th-large"></i></span>
+            <span>Dashboard</span>
+            </a>
+        <a href="javascript:void(0)" class="sidebar-item" data-tab="participants">
+                <span class="sidebar-icon"><i class="fas fa-users"></i></span>
+            <span>Participants</span>
+        </a>
+        <a href="javascript:void(0)" class="sidebar-item" data-tab="payments">
+                <span class="sidebar-icon"><i class="fas fa-credit-card"></i></span>
+            <span>Payments</span>
+            </a>
+        <a href="javascript:void(0)" class="sidebar-item" data-tab="race-kits">
+                <span class="sidebar-icon"><i class="fas fa-box"></i></span>
+            <span>Race Kits</span>
+        </a>
+        <a href="javascript:void(0)" class="sidebar-item" data-tab="settings">
+                <span class="sidebar-icon"><i class="fas fa-cog"></i></span>
+            <span>Settings</span>
+            </a>
+        <a href="/api/logout" class="sidebar-item" id="logout-btn" style="margin-top: 2rem; color: #ef4444;">
+                <span class="sidebar-icon"><i class="fas fa-sign-out-alt"></i></span>
+            <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+<main class="main-content">
+    <div class="dashboard-header">
+        <input type="text" class="search-box" placeholder="Search...">
+        <div class="header-actions">
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="notifications-btn">
+                <i class="fas fa-bell"></i>
+            </button>
+            <button class="profile-btn">
+                <img src="{{ url_for('static', filename='images/nemsu logo.jpg') }}" alt="Profile">
+            </button>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="mb-8">
+        <h1 class="text-2xl font-bold mb-2">Admin Dashboard</h1>
+        <p class="text-gray-400 mb-6">Manage NEMSU Fun Run registrations and participants</p>
+    
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-button active" data-tab="overview">Overview</button>
+            <button class="tab-button" data-tab="participants">Participants</button>
+            <button class="tab-button" data-tab="payments">Payments</button>
+            <button class="tab-button" data-tab="race-kits">Race Kits</button>
+        </div>
+    </div>
+
+    <!-- Tab Content -->
+            <!-- Overview Tab -->
+            <div class="tab-content active" data-id="overview">
+        <div class="grid grid-cols-4 gap-6 mb-6">
+            <div class="stat-card">
+                <div class="flex justify-between">
+                            <div>
+                        <div class="stat-value">{{ stats.total_registrations }}</div>
+                        <div class="stat-label">Total Participants</div>
+                            </div>
+                    <div class="stat-icon" style="background-color: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                            </div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> 12% Total registered
+                            </div>
+                        </div>
+
+            <div class="stat-card">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="stat-value">₱{{ stats.total_revenue }}</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-icon" style="background-color: rgba(16, 185, 129, 0.2); color: #10b981;">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                            </div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> 18% from paid registrations
+                            </div>
+                        </div>
+
+            <div class="stat-card">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="stat-value">{{ stats.pending_payments }}</div>
+                        <div class="stat-label">Pending Payments</div>
+                    </div>
+                    <div class="stat-icon" style="background-color: rgba(245, 158, 11, 0.2); color: #f59e0b;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="stat-label">
+                    No pending payments
+                        </div>
+                    </div>
+                    
+            <div class="stat-card">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="stat-value">29</div>
+                        <div class="stat-label">Days Until Event</div>
+                        </div>
+                    <div class="stat-icon" style="background-color: rgba(236, 72, 153, 0.2); color: #ec4899;">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                </div>
+                <div class="stat-label">
+                    June 15, 2025
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 mb-8">
+            <div class="chart-card col-span-2">
+                <div class="chart-header">
+                    <h2 class="chart-title">Registration Trend</h2>
+                    <p class="chart-description">Daily registration count over time</p>
+                </div>
+                <div class="chart-container" id="registrationTrend"></div>
+                </div>
+                
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2 class="chart-title">Category Distribution</h2>
+                    <p class="chart-description">Participants by race category</p>
+                </div>
+                <div class="chart-container" id="categoryDistribution"></div>
+            </div>
+                        </div>
+
+        <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold">Recent Registrations</h2>
+                <button class="export-btn">
+                    <i class="fas fa-download"></i>
+                    Export
+                        </button>
+                    </div>
+
+            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Registration Date</th>
+                        <th>Payment Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for participant in participants %}
+                                    <tr>
+                                        <td>{{ participant.name }}</td>
+                                        <td>{{ participant.category }}</td>
+                        <td>{{ participant.registration_date }}</td>
+                                        <td>
+                            <span class="badge badge-{{ participant.payment_status }}">
+                                                {{ participant.payment_status }}
+                                            </span>
+                                        </td>
+                                        <td>
+                            <button class="action-btn" data-id="{{ participant.id }}">
+                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                            <div class="action-menu hidden" id="menu-{{ participant.id }}">
+                                <button class="action-menu-item edit-btn" data-id="{{ participant.id }}">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="action-menu-item delete-btn" data-id="{{ participant.id }}">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                </div>
+            </div>
+            
+            <!-- Participants Tab -->
+            <div class="tab-content" data-id="participants">
+        <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold">All Participants</h2>
+                <div class="flex gap-4">
+                    <input type="text" class="search-box" placeholder="Search participants...">
+                    <div class="flex">
+                        <select class="bg-[#1f2937] border border-[#374151] text-white rounded-md px-4 py-2">
+                            <option value="all">Category: All</option>
+                            <option value="3k">3K</option>
+                            <option value="5k">5K</option>
+                            <option value="10k">10K</option>
+                                </select>
+                            </div>
+                    <button class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Export
+                                </button>
+                            </div>
+                        </div>
+
+            <div class="flex gap-2 mb-4">
+                <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-white">All ({{ participants|length }})</button>
+                <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-gray-400">3K (0)</button>
+                <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-gray-400">5K ({{ participants|selectattr('category', 'eq', '5K')|list|length }})</button>
+                <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-gray-400">10K (0)</button>
+                </div>
+                
+            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Category</th>
+                        <th>Bib Number</th>
+                                        <th>Registration Date</th>
+                        <th>Payment Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                <tbody>
+                                    {% for participant in participants %}
+                                    <tr>
+                                        <td>{{ participant.name }}</td>
+                                        <td>{{ participant.email }}</td>
+                                        <td>{{ participant.category }}</td>
+                        <td>{{ participant.bib_number }}</td>
+                        <td>{{ participant.registration_date }}</td>
+                                        <td>
+                            <span class="badge badge-{{ participant.payment_status }}">
+                                                {{ participant.payment_status }}
+                                            </span>
+                                        </td>
+                                        <td>
+                            <button class="action-btn" data-id="{{ participant.id }}">
+                                <i class="fas fa-ellipsis-v"></i>
+                                                </button>
+                            <div class="action-menu hidden" id="menu-{{ participant.id }}">
+                                <button class="action-menu-item edit-btn" data-id="{{ participant.id }}">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="action-menu-item delete-btn" data-id="{{ participant.id }}">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+    <!-- Payments Tab -->
+    <div class="tab-content" data-id="payments">
+        <div class="mb-6">
+            <div class="flex flex-col mb-4">
+                <h2 class="text-xl font-semibold">Payment Management</h2>
+                <p class="text-gray-400">Track and manage participant payments</p>
+            </div>
+            
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex gap-2">
+                    <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-white">All</button>
+                    <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-gray-400">Paid</button>
+                    <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-gray-400">Pending</button>
+                    </div>
+                <div class="flex gap-4">
+                    <input type="text" class="search-box" placeholder="Search payments...">
+                    <button class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Participant</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for participant in participants %}
+                    <tr>
+                        <td>{{ participant.name }}</td>
+                        <td>₱{{ participant.category == '3K' and 350 or participant.category == '5K' and 450 or participant.category == '10K' and 550 }}</td>
+                        <td>Credit Card</td>
+                        <td>{{ participant.registration_date }}</td>
+                        <td>
+                            <span class="badge badge-{{ participant.payment_status }}">
+                                {{ participant.payment_status }}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="action-btn" data-id="{{ participant.id }}">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div class="action-menu hidden" id="menu-{{ participant.id }}">
+                                <button class="action-menu-item edit-btn" data-id="{{ participant.id }}">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="action-menu-item delete-btn" data-id="{{ participant.id }}">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+                    </div>
+                </div>
+
+    <!-- Race Kits Tab -->
+    <div class="tab-content" data-id="race-kits">
+        <div class="mb-6">
+            <div class="flex flex-col mb-4">
+                <h2 class="text-xl font-semibold">Race Kit Management</h2>
+                <p class="text-gray-400">Track and manage race kit distribution</p>
+            </div>
+            
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex gap-2">
+                    <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-white">All</button>
+                    <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-gray-400">Distributed</button>
+                    <button class="px-3 py-1 bg-[#1f2937] rounded-md border border-[#374151] text-gray-400">Pending</button>
+                </div>
+                <div class="flex gap-4">
+                    <input type="text" class="search-box" placeholder="Search race kits...">
+                    <button class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Export
+            </button>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Participant</th>
+                        <th>Bib Number</th>
+                        <th>T-shirt Size</th>
+                        <th>Category</th>
+                        <th>Kit Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for participant in participants %}
+                    <tr>
+                        <td>{{ participant.name }}</td>
+                        <td>{{ participant.bib_number }}</td>
+                        <td>{{ participant.tshirt_size }}</td>
+                        <td>{{ participant.category }}</td>
+                        <td>
+                            <span class="badge badge-distributed">Distributed</span>
+                        </td>
+                        <td>
+                            <button class="action-btn" data-id="{{ participant.id }}">
+                                <i class="fas fa-ellipsis-v"></i>
+            </button>
+                            <div class="action-menu hidden" id="menu-{{ participant.id }}">
+                                <button class="action-menu-item edit-btn" data-id="{{ participant.id }}">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="action-menu-item delete-btn" data-id="{{ participant.id }}">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<!-- Edit Participant Modal -->
+<div id="editParticipantModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Edit Participant</h3>
+            <button type="button" class="modal-close" id="closeEditParticipantModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="editParticipantForm">
+                <input type="hidden" id="participantId" value="">
+                
+                <div class="mb-4">
+                    <label class="block mb-2 font-semibold">Full Name</label>
+                    <input type="text" id="fullNameInput" class="form-input" style="width: 100%; padding: 0.75rem; background-color: rgba(15, 23, 42, 0.8); color: white; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.375rem;">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 font-semibold">Email</label>
+                    <input type="email" id="emailInput" class="form-input" style="width: 100%; padding: 0.75rem; background-color: rgba(15, 23, 42, 0.8); color: white; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.375rem;">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 font-semibold">Category</label>
+                    <select id="categoryInput" class="form-input" style="width: 100%; padding: 0.75rem; background-color: rgba(15, 23, 42, 0.8); color: white; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.375rem;">
+                        <option value="5K">5K Run (₱450)</option>
+                        <option value="3K">3K Fun Run (₱350)</option>
+                        <option value="10K">10K Run (₱550)</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 font-semibold">Bib Number</label>
+                    <input type="text" id="bibNumberInput" class="form-input" style="width: 100%; padding: 0.75rem; background-color: rgba(15, 23, 42, 0.8); color: white; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.375rem;">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 font-semibold">T-shirt Size</label>
+                    <select id="tshirtSizeInput" class="form-input" style="width: 100%; padding: 0.75rem; background-color: rgba(15, 23, 42, 0.8); color: white; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.375rem;">
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 font-semibold">Payment Status</label>
+                    <select id="paymentStatusInput" class="form-input" style="width: 100%; padding: 0.75rem; background-color: rgba(15, 23, 42, 0.8); color: white; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.375rem;">
+                        <option value="paid">Paid</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+                
+                <button type="button" id="saveParticipantBtn" class="download-button">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteConfirmationModal" class="modal hidden">
+    <div class="modal-content" style="max-width: 400px;">
+        <div class="modal-header">
+            <h3 class="modal-title">Confirm Deletion</h3>
+            <button type="button" class="modal-close" id="closeDeleteConfirmationModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p class="mb-4">Are you sure you want to delete this participant? This action cannot be undone.</p>
+            
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="cancelDeleteBtn" class="btn-secondary">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Toast -->
+<div id="notificationToast" class="notification-toast hidden">
+    <div class="notification-content">
+        <i id="notificationIcon" class="fas fa-check-circle mr-2"></i>
+        <div id="notificationMessage">Action completed successfully</div>
+    </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal hidden">
+    <div class="modal-content" style="max-width: 700px;">
+        <div class="modal-header">
+            <div>
+                <h3 class="modal-title">Settings</h3>
+                <p class="text-gray-400 text-sm">Manage your account settings and preferences.</p>
+            </div>
+            <button type="button" class="modal-close" id="closeSettingsModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body" style="padding: 0;">
+            <!-- Settings tabs -->
+            <div class="flex border-b border-gray-700 mb-4">
+                <button class="tab-button settings-tab active" data-settings="general">General</button>
+                <button class="tab-button settings-tab" data-settings="race-categories">Race Categories</button>
+                <button class="tab-button settings-tab" data-settings="bib-numbers">Bib Numbers</button>
+                <button class="tab-button settings-tab" data-settings="user-access">User Access</button>
+                <button class="tab-button settings-tab" data-settings="terms-policies">Terms & Policies</button>
+            </div>
+            
+            <!-- General Settings Tab -->
+            <div class="settings-content active px-4 pb-4" data-settings="general">
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-2">Dark Mode</h4>
+                    <p class="text-gray-400 mb-2">Toggle between light and dark theme</p>
+                    <label class="inline-flex items-center">
+                        <div class="relative">
+                            <input type="checkbox" class="hidden" id="darkModeToggle" checked>
+                            <div class="toggle__line w-10 h-5 bg-gray-700 rounded-full shadow-inner"></div>
+                            <div class="toggle__dot absolute w-6 h-6 bg-blue-500 rounded-full shadow left-0 top-0 transition"></div>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-2">Email Notifications</h4>
+                    <p class="text-gray-400 mb-2">Receive email notifications for new registrations</p>
+                    <label class="inline-flex items-center">
+                        <div class="relative">
+                            <input type="checkbox" class="hidden" id="emailNotificationsToggle" checked>
+                            <div class="toggle__line w-10 h-5 bg-gray-700 rounded-full shadow-inner"></div>
+                            <div class="toggle__dot absolute w-6 h-6 bg-blue-500 rounded-full shadow left-0 top-0 transition"></div>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-2">Two-Factor Authentication</h4>
+                    <p class="text-gray-400 mb-2">Add an extra layer of security to your account</p>
+                    <label class="inline-flex items-center">
+                        <div class="relative">
+                            <input type="checkbox" class="hidden" id="twoFactorToggle">
+                            <div class="toggle__line w-10 h-5 bg-gray-700 rounded-full shadow-inner"></div>
+                            <div class="toggle__dot absolute w-6 h-6 bg-gray-400 rounded-full shadow left-0 top-0 transition"></div>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="mt-8">
+                    <button class="btn-danger flex items-center justify-center w-full py-2 text-base">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        Reset System Data
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Race Categories Tab -->
+            <div class="settings-content hidden px-4 pb-4" data-settings="race-categories">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-lg font-semibold">Race Categories</h4>
+                    <button class="px-4 py-2 bg-blue-500 text-white rounded-md flex items-center font-medium hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>
+                        Add Category
+                    </button>
+                </div>
+                
+                <div class="mb-4 p-4 border border-gray-700 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center">
+                                <label class="inline-flex items-center mr-4">
+                                    <div class="relative">
+                                        <input type="checkbox" class="hidden" checked>
+                                        <div class="toggle__line w-10 h-5 bg-gray-700 rounded-full shadow-inner"></div>
+                                        <div class="toggle__dot absolute w-6 h-6 bg-blue-500 rounded-full shadow left-0 top-0 transition"></div>
+                                    </div>
+                                </label>
+                                <h5 class="font-semibold text-lg">3K</h5>
+                            </div>
+                            <p class="text-gray-400">3km - ₱350</p>
+                        </div>
+                        <div>
+                            <button class="action-btn mx-1"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn mx-1 text-red-500"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4 p-4 border border-gray-700 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center">
+                                <label class="inline-flex items-center mr-4">
+                                    <div class="relative">
+                                        <input type="checkbox" class="hidden" checked>
+                                        <div class="toggle__line w-10 h-5 bg-gray-700 rounded-full shadow-inner"></div>
+                                        <div class="toggle__dot absolute w-6 h-6 bg-blue-500 rounded-full shadow left-0 top-0 transition"></div>
+                                    </div>
+                                </label>
+                                <h5 class="font-semibold text-lg">5K</h5>
+                            </div>
+                            <p class="text-gray-400">5km - ₱450</p>
+                        </div>
+                        <div>
+                            <button class="action-btn mx-1"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn mx-1 text-red-500"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4 p-4 border border-gray-700 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center">
+                                <label class="inline-flex items-center mr-4">
+                                    <div class="relative">
+                                        <input type="checkbox" class="hidden" checked>
+                                        <div class="toggle__line w-10 h-5 bg-gray-700 rounded-full shadow-inner"></div>
+                                        <div class="toggle__dot absolute w-6 h-6 bg-blue-500 rounded-full shadow left-0 top-0 transition"></div>
+                                    </div>
+                                </label>
+                                <h5 class="font-semibold text-lg">10K</h5>
+                            </div>
+                            <p class="text-gray-400">10km - ₱550</p>
+                        </div>
+                        <div>
+                            <button class="action-btn mx-1"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn mx-1 text-red-500"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bib Numbers Tab -->
+            <div class="settings-content hidden px-4 pb-4" data-settings="bib-numbers">
+                <h4 class="text-lg font-semibold mb-4">Bib Number Format</h4>
+                
+                <div class="flex gap-4 mb-4">
+                    <div class="flex-1">
+                        <input type="text" value="NEMSU" class="form-input w-full p-2" placeholder="Prefix">
+                    </div>
+                    <div class="w-8 flex items-center justify-center">
+                        <span class="text-lg">-</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="relative">
+                            <input type="text" value="2025" class="form-input w-full p-2" placeholder="Year">
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="relative">
+                            <input type="text" value="4" class="form-input w-full p-2" placeholder="Digits">
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-gray-400 mb-8">Example: NEMSU-2025-0001</p>
+                
+                <button class="btn-secondary w-full py-2 font-medium">Reset to Default</button>
+            </div>
+            
+            <!-- User Access Tab -->
+            <div class="settings-content hidden px-4 pb-4" data-settings="user-access">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-lg font-semibold">User Access Control</h4>
+                    <button class="px-4 py-2 bg-blue-500 text-white rounded-md flex items-center font-medium hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Add User
+                    </button>
+                </div>
+                
+                <div class="mb-4 p-4 border border-gray-700 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h5 class="font-semibold">Event Staff 1</h5>
+                            <p class="text-gray-400">staff1@nemsu.edu.ph</p>
+                            <p class="text-gray-500 text-sm">Role: event_staff</p>
+                        </div>
+                        <div>
+                            <button class="action-btn mx-1"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn mx-1 text-red-500"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4 p-4 border border-gray-700 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h5 class="font-semibold">Event Staff 2</h5>
+                            <p class="text-gray-400">staff2@nemsu.edu.ph</p>
+                            <p class="text-gray-500 text-sm">Role: event_staff</p>
+                        </div>
+                        <div>
+                            <button class="action-btn mx-1"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn mx-1 text-red-500"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Terms & Policies Tab -->
+            <div class="settings-content hidden px-4 pb-4" data-settings="terms-policies">
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-2">Event Rules</h4>
+                    <textarea class="form-input w-full p-2 h-32" placeholder="Event rules content..."></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-2">Terms of Service</h4>
+                    <textarea class="form-input w-full p-2 h-32" placeholder="Terms of service content..."></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-2">Privacy Policy</h4>
+                    <textarea class="form-input w-full p-2 h-32" placeholder="Privacy policy content..."></textarea>
+                </div>
+            </div>
+            
+            <!-- Footer buttons -->
+            <div class="flex justify-end gap-2 mt-4 px-4 pb-4">
+                <button id="cancelSettingsBtn" class="px-4 py-2 bg-gray-700 text-white rounded-md font-medium hover:bg-gray-600 transition-colors">Cancel</button>
+                <button id="saveSettingsBtn" class="px-4 py-2 bg-blue-500 text-white rounded-md font-medium hover:bg-blue-600 transition-colors">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // Tab switching
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const sidebarItems = document.querySelectorAll('.sidebar-item');
+    
+    function switchTab(tabId) {
+        // Update tab buttons
+        tabButtons.forEach(btn => {
+            if (btn.dataset.tab === tabId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        
+        // Update sidebar items
+        sidebarItems.forEach(item => {
+            if (item.dataset.tab === tabId) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+        
+        // Show content
+        tabContents.forEach(content => {
+            if (content.dataset.id === tabId) {
+                content.classList.add('active');
+                content.style.display = 'block';
+            } else {
+                content.classList.remove('active');
+                content.style.display = 'none';
+            }
+        });
+    }
+    
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            switchTab(btn.dataset.tab);
+        });
+    });
+    
+    sidebarItems.forEach(item => {
+        item.addEventListener('click', () => {
+            if (item.dataset.tab) {
+                switchTab(item.dataset.tab);
+                    }
+                });
+            });
+        
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', function() {
+        const icon = themeToggle.querySelector('i');
+        if (icon.classList.contains('fa-sun')) {
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+            document.documentElement.classList.remove('dark');
+                    } else {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+            document.documentElement.classList.add('dark');
+        }
+    });
+    
+    // Simulated chart data
+    function renderRegistrationTrend() {
+        const registrationTrend = document.getElementById('registrationTrend');
+        if (!registrationTrend) return;
+
+        // Clear previous content
+        registrationTrend.innerHTML = '';
+
+        // Create chart container
+        const chartContainer = document.createElement('div');
+        chartContainer.style.position = 'relative';
+        chartContainer.style.width = '100%';
+        chartContainer.style.height = '250px';
+        chartContainer.style.padding = '20px';
+        chartContainer.style.boxSizing = 'border-box';
+
+        // Add horizontal grid lines and labels
+        for (let i = 0; i <= 4; i++) {
+            const line = document.createElement('div');
+            line.style.position = 'absolute';
+            line.style.width = '100%';
+            line.style.height = '1px';
+            line.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+            line.style.bottom = `${40 + i * 50}px`;
+            line.style.left = '0';
+
+            const label = document.createElement('div');
+            label.style.position = 'absolute';
+            label.style.left = '10px';
+            label.style.bottom = `${40 + i * 50 + 5}px`;
+            label.style.color = '#9ca3af';
+            label.style.fontSize = '12px';
+            label.textContent = i;
+
+            chartContainer.appendChild(line);
+            chartContainer.appendChild(label);
+        }
+
+        // Add bars for each day
+        if (data.registrationTrend && data.registrationTrend.length > 0) {
+            const maxCount = Math.max(...data.registrationTrend.map(day => day.count), 1);
+            const barWidth = (100 / data.registrationTrend.length) - 2;
+
+            data.registrationTrend.forEach((day, index) => {
+                const bar = document.createElement('div');
+                const height = (day.count / maxCount) * 200;
+                
+                bar.style.position = 'absolute';
+                bar.style.width = `${barWidth}%`;
+                bar.style.height = `${height}px`;
+                bar.style.backgroundColor = '#3b82f6';
+                bar.style.borderRadius = '5px 5px 0 0';
+                bar.style.bottom = '40px';
+                bar.style.left = `${index * (100 / data.registrationTrend.length)}%`;
+                bar.style.transition = 'height 0.3s ease';
+
+                // Add tooltip
+                const tooltip = document.createElement('div');
+                tooltip.style.position = 'absolute';
+                tooltip.style.top = '-30px';
+                tooltip.style.left = '50%';
+                tooltip.style.transform = 'translateX(-50%)';
+                tooltip.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+                tooltip.style.color = 'white';
+                tooltip.style.padding = '4px 8px';
+                tooltip.style.borderRadius = '4px';
+                tooltip.style.fontSize = '12px';
+                tooltip.style.display = 'none';
+                tooltip.textContent = `${day.count} registrations`;
+
+                bar.appendChild(tooltip);
+
+                // Show tooltip on hover
+                bar.addEventListener('mouseenter', () => {
+                    tooltip.style.display = 'block';
+                });
+                bar.addEventListener('mouseleave', () => {
+                    tooltip.style.display = 'none';
+                });
+
+                chartContainer.appendChild(bar);
+
+                // Add date label
+                const dateLabel = document.createElement('div');
+                dateLabel.style.position = 'absolute';
+                dateLabel.style.bottom = '20px';
+                dateLabel.style.left = `${index * (100 / data.registrationTrend.length) + (barWidth / 2)}%`;
+                dateLabel.style.transform = 'translateX(-50%)';
+                dateLabel.style.color = '#9ca3af';
+                dateLabel.style.fontSize = '12px';
+                dateLabel.style.width = '100px';
+                dateLabel.style.textAlign = 'center';
+                dateLabel.textContent = new Date(day.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                chartContainer.appendChild(dateLabel);
+            });
+        }
+
+        registrationTrend.appendChild(chartContainer);
+    }
+    
+    function renderCategoryDistribution() {
+        const ctx = document.getElementById('categoryDistribution');
+        if (!ctx) return;
+        
+        // Create a donut chart
+        const donut = document.createElement('div');
+        donut.style.width = '200px';
+        donut.style.height = '200px';
+        donut.style.position = 'absolute';
+        donut.style.top = '50%';
+        donut.style.left = '50%';
+        donut.style.transform = 'translate(-50%, -50%)';
+        donut.style.borderRadius = '50%';
+        donut.style.border = '30px solid #8b5cf6'; // Purple for 5K
+        donut.style.boxSizing = 'border-box';
+        
+        // Add legend
+        const legend = document.createElement('div');
+        legend.style.position = 'absolute';
+        legend.style.bottom = '10px';
+        legend.style.left = '0';
+        legend.style.width = '100%';
+        legend.style.display = 'flex';
+        legend.style.justifyContent = 'center';
+        legend.style.gap = '16px';
+        
+        const categories = [
+            { color: '#3b82f6', name: '3K', count: 0 },
+            { color: '#8b5cf6', name: '5K', count: 1 },
+            { color: '#ec4899', name: '10K', count: 0 }
+        ];
+        
+        categories.forEach(category => {
+            const item = document.createElement('div');
+            item.style.display = 'flex';
+            item.style.alignItems = 'center';
+            item.style.gap = '4px';
+            item.style.fontSize = '12px';
+            item.style.color = '#9ca3af';
+            
+            const dot = document.createElement('div');
+            dot.style.width = '10px';
+            dot.style.height = '10px';
+            dot.style.borderRadius = '50%';
+            dot.style.backgroundColor = category.color;
+            
+            item.appendChild(dot);
+            item.appendChild(document.createTextNode(`${category.name}: ${category.count}`));
+            legend.appendChild(item);
+        });
+        
+        ctx.style.position = 'relative';
+        ctx.appendChild(donut);
+        ctx.appendChild(legend);
+    }
+    
+    // Render charts with real data
+    updateChartsWithRealData();
+    
+    // Action buttons and menus
+    const actionButtons = document.querySelectorAll('.action-btn');
+    const actionMenus = document.querySelectorAll('.action-menu');
+    let currentParticipantId = null;
+    
+    // Close all menus
+    function closeAllMenus() {
+        actionMenus.forEach(menu => {
+            menu.classList.add('hidden');
+        });
+    }
+    
+    // Handle clicks outside menus
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.action-btn') && !event.target.closest('.action-menu')) {
+            closeAllMenus();
+        }
+    });
+    
+    // Toggle menu on action button click
+    actionButtons.forEach(btn => {
+        btn.addEventListener('click', function(event) {
+            event.stopPropagation();
+            closeAllMenus();
+            const participantId = btn.dataset.id;
+            const menu = document.getElementById(`menu-${participantId}`);
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        });
+    });
+    
+    // Edit participant
+    const editBtns = document.querySelectorAll('.edit-btn');
+    const editParticipantModal = document.getElementById('editParticipantModal');
+    const closeEditParticipantModal = document.getElementById('closeEditParticipantModal');
+    
+    // Handle edit button click
+    editBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            closeAllMenus();
+            currentParticipantId = btn.dataset.id;
+            
+            // Get participant data and populate form
+            fetch(`/api/admin/participants/${currentParticipantId}`)
+                .then(response => response.json())
+                .then(data => {
+                    const participant = data.participant;
+                    
+                    document.getElementById('participantId').value = participant.id;
+                    document.getElementById('fullNameInput').value = participant.name;
+                    document.getElementById('emailInput').value = participant.email;
+                    
+                    if (participant.category) {
+                        document.getElementById('categoryInput').value = participant.category;
+                    }
+                    if (participant.bibNumber) {
+                        document.getElementById('bibNumberInput').value = participant.bibNumber;
+                    }
+                    if (participant.tshirtSize) {
+                        document.getElementById('tshirtSizeInput').value = participant.tshirtSize;
+                    }
+                    if (participant.paymentStatus) {
+                        document.getElementById('paymentStatusInput').value = participant.paymentStatus;
+                    }
+                    
+                    editParticipantModal.classList.remove('hidden');
+                })
+                .catch(error => {
+                    showNotification('Failed to load participant data', 'error');
+                    console.error('Error:', error);
+                });
+        });
+    });
+    
+    // Close edit modal
+    if (closeEditParticipantModal) {
+        closeEditParticipantModal.addEventListener('click', () => {
+            editParticipantModal.classList.add('hidden');
+        });
+    }
+    
+    // Save participant changes
+    const saveParticipantBtn = document.getElementById('saveParticipantBtn');
+    if (saveParticipantBtn) {
+        saveParticipantBtn.addEventListener('click', function() {
+            const participantId = document.getElementById('participantId').value;
+            const formData = {
+                fullName: document.getElementById('fullNameInput').value,
+                email: document.getElementById('emailInput').value,
+                category: document.getElementById('categoryInput').value,
+                bibNumber: document.getElementById('bibNumberInput').value,
+                tshirtSize: document.getElementById('tshirtSizeInput').value,
+                paymentStatus: document.getElementById('paymentStatusInput').value
+            };
+            
+            fetch(`/api/admin/participants/${participantId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(data => {
+                        throw new Error(data.message || 'Error updating participant');
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                editParticipantModal.classList.add('hidden');
+                showNotification('Participant updated successfully');
+                // Reload page after short delay to show updated data
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            })
+            .catch(error => {
+                showNotification(error.message, 'error');
+            });
+        });
+    }
+    
+    // Delete participant
+    const deleteBtns = document.querySelectorAll('.delete-btn');
+    const deleteConfirmationModal = document.getElementById('deleteConfirmationModal');
+    const closeDeleteConfirmationModal = document.getElementById('closeDeleteConfirmationModal');
+    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+    const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+    
+    // Handle delete button click
+    deleteBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            closeAllMenus();
+            currentParticipantId = btn.dataset.id;
+            deleteConfirmationModal.classList.remove('hidden');
+        });
+    });
+    
+    // Close delete confirmation modal
+    if (closeDeleteConfirmationModal) {
+        closeDeleteConfirmationModal.addEventListener('click', () => {
+            deleteConfirmationModal.classList.add('hidden');
+        });
+    }
+    
+    // Cancel delete
+    if (cancelDeleteBtn) {
+        cancelDeleteBtn.addEventListener('click', () => {
+            deleteConfirmationModal.classList.add('hidden');
+        });
+    }
+    
+    // Confirm delete
+    if (confirmDeleteBtn) {
+        confirmDeleteBtn.addEventListener('click', function() {
+            fetch(`/api/admin/participants/${currentParticipantId}`, {
+                method: 'DELETE'
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(data => {
+                        throw new Error(data.message || 'Error deleting participant');
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                deleteConfirmationModal.classList.add('hidden');
+                showNotification('Participant deleted successfully');
+                // Reload page after short delay
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            })
+            .catch(error => {
+                deleteConfirmationModal.classList.add('hidden');
+                showNotification(error.message, 'error');
+            });
+        });
+    }
+    
+    // Handle export functionality
+    const exportBtns = document.querySelectorAll('.export-btn');
+    
+    exportBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            window.location.href = '/api/admin/export-participants';
+        });
+    });
+    
+    // Notification system
+    function showNotification(message, type = 'success') {
+        const toast = document.getElementById('notificationToast');
+        const icon = document.getElementById('notificationIcon');
+        const messageEl = document.getElementById('notificationMessage');
+        
+        if (type === 'error') {
+            toast.classList.add('error');
+            icon.classList.remove('fa-check-circle');
+            icon.classList.add('fa-times-circle');
+        } else {
+            toast.classList.remove('error');
+            icon.classList.remove('fa-times-circle');
+            icon.classList.add('fa-check-circle');
+        }
+        
+        messageEl.textContent = message;
+        toast.classList.remove('hidden');
+        
+        // Hide after 3 seconds
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 3000);
+    }
+    
+    // Update charts with real data from API
+    function updateChartsWithRealData() {
+        fetch('/api/admin/stats')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Update category chart
+                    const categoryDistribution = document.getElementById('categoryDistribution');
+                    if (categoryDistribution) {
+                        categoryDistribution.innerHTML = '';
+                        
+                        const total = Object.values(data.categoryDistribution).reduce((sum, count) => sum + count, 0);
+                        if (total > 0) {
+                            const colors = {
+                                '3K': '#3b82f6',
+                                '5K': '#8b5cf6',
+                                '10K': '#ec4899'
+                            };
+                            
+                            // Create donut chart container
+                            const chartContainer = document.createElement('div');
+                            chartContainer.style.position = 'relative';
+                            chartContainer.style.width = '200px';
+                            chartContainer.style.height = '200px';
+                            chartContainer.style.margin = '0 auto';
+                            categoryDistribution.appendChild(chartContainer);
+                            
+                            // Create donut background (empty center)
+                            const donutBackground = document.createElement('div');
+                            donutBackground.style.position = 'absolute';
+                            donutBackground.style.top = '50%';
+                            donutBackground.style.left = '50%';
+                            donutBackground.style.transform = 'translate(-50%, -50%)';
+                            donutBackground.style.width = '120px';
+                            donutBackground.style.height = '120px';
+                            donutBackground.style.borderRadius = '50%';
+                            donutBackground.style.backgroundColor = '#1f2937';
+                            donutBackground.style.zIndex = '2';
+                            chartContainer.appendChild(donutBackground);
+                            
+                            // Create single SVG element for the donut chart
+                            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                            svg.setAttribute('width', '200');
+                            svg.setAttribute('height', '200');
+                            svg.setAttribute('viewBox', '0 0 100 100');
+                            svg.style.position = 'absolute';
+                            svg.style.top = '0';
+                            svg.style.left = '0';
+                            chartContainer.appendChild(svg);
+                            
+                            let startAngle = 0;
+                            let currentOffset = 0;
+                            
+                            // Create a segment for each category
+                            Object.entries(data.categoryDistribution).forEach(([category, count]) => {
+                                if (count <= 0) return;
+                                
+                                const percentage = count / total;
+                                const angle = percentage * 360;
+                                
+                                // Calculate SVG path for arc
+                                const x1 = 50 + 40 * Math.cos(Math.PI * startAngle / 180);
+                                const y1 = 50 + 40 * Math.sin(Math.PI * startAngle / 180);
+                                const x2 = 50 + 40 * Math.cos(Math.PI * (startAngle + angle) / 180);
+                                const y2 = 50 + 40 * Math.sin(Math.PI * (startAngle + angle) / 180);
+                                
+                                // Determine if arc should be drawn as large arc (> 180 degrees)
+                                const largeArcFlag = angle > 180 ? 1 : 0;
+                                
+                                // Create path element
+                                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                                path.setAttribute('d', `M 50 50 L ${x1} ${y1} A 40 40 0 ${largeArcFlag} 1 ${x2} ${y2} Z`);
+                                path.setAttribute('fill', colors[category]);
+                                path.setAttribute('stroke', '#1f2937');
+                                path.setAttribute('stroke-width', '1');
+                                
+                                svg.appendChild(path);
+                                
+                                startAngle += angle;
+                                currentOffset += percentage;
+                            });
+                            
+                            // Create inner circle for donut hole
+                            const innerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                            innerCircle.setAttribute('cx', '50');
+                            innerCircle.setAttribute('cy', '50');
+                            innerCircle.setAttribute('r', '25');
+                            innerCircle.setAttribute('fill', '#1f2937');
+                            svg.appendChild(innerCircle);
+                            
+                            // Add legend
+                            const legend = document.createElement('div');
+                            legend.style.marginTop = '20px';
+                            legend.style.display = 'flex';
+                            legend.style.justifyContent = 'center';
+                            legend.style.gap = '16px';
+                            
+                            for (const [category, count] of Object.entries(data.categoryDistribution)) {
+                                const item = document.createElement('div');
+                                item.style.display = 'flex';
+                                item.style.alignItems = 'center';
+                                item.style.gap = '4px';
+                                
+                                const dot = document.createElement('div');
+                                dot.style.width = '10px';
+                                dot.style.height = '10px';
+                                dot.style.borderRadius = '50%';
+                                dot.style.backgroundColor = colors[category];
+                                
+                                item.appendChild(dot);
+                                item.appendChild(document.createTextNode(`${category}: ${count}`));
+                                legend.appendChild(item);
+                            }
+                            
+                            categoryDistribution.appendChild(legend);
+                        }
+                    }
+                    
+                    // Update trend chart
+                    const registrationTrend = document.getElementById('registrationTrend');
+                    if (registrationTrend && data.registrationTrend.length > 0) {
+                        registrationTrend.innerHTML = '';
+                        
+                        const chartContainer = document.createElement('div');
+                        chartContainer.style.position = 'relative';
+                        chartContainer.style.height = '250px';
+                        chartContainer.style.width = '100%';
+                        chartContainer.style.marginTop = '30px';
+                        
+                        // Add horizontal lines for scale
+                        const maxCount = Math.max(...data.registrationTrend.map(day => day.count), 1);
+                        for (let i = 0; i <= 5; i++) {
+                            const line = document.createElement('div');
+                            line.style.position = 'absolute';
+                            line.style.width = '100%';
+                            line.style.height = '1px';
+                            line.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                            line.style.bottom = `${(i/5) * 200}px`;
+                            line.style.left = '0';
+                            
+                            const label = document.createElement('div');
+                            label.style.position = 'absolute';
+                            label.style.left = '0';
+                            label.style.bottom = `${(i/5) * 200 + 5}px`;
+                            label.style.color = '#9ca3af';
+                            label.style.fontSize = '12px';
+                            label.textContent = Math.round((maxCount * i / 5) * 10) / 10;
+                            
+                            chartContainer.appendChild(line);
+                            chartContainer.appendChild(label);
+                        }
+                        
+                        // Add bars
+                        const barWidth = (100 / data.registrationTrend.length) - 2;
+                        data.registrationTrend.forEach((day, index) => {
+                            const bar = document.createElement('div');
+                            const height = maxCount > 0 ? (day.count / maxCount * 200) : 0;
+                            
+                            bar.style.position = 'absolute';
+                            bar.style.bottom = '0';
+                            bar.style.left = `${index * (100 / data.registrationTrend.length)}%`;
+                            bar.style.width = `${barWidth}%`;
+                            bar.style.height = `${height}px`;
+                            bar.style.backgroundColor = '#3b82f6';
+                            bar.style.borderRadius = '5px 5px 0 0';
+                            bar.title = `${day.date}: ${day.count} registrations`;
+                            
+                            // Date label
+                            const label = document.createElement('div');
+                            label.style.position = 'absolute';
+                            label.style.bottom = '-25px';
+                            label.style.left = '50%';
+                            label.style.transform = 'translateX(-50%)';
+                            label.style.color = '#9ca3af';
+                            label.style.fontSize = '10px';
+                            
+                            // Format date to be more readable
+                            const dateObj = new Date(day.date);
+                            label.textContent = dateObj.getDate();
+                            
+                            bar.appendChild(label);
+                            chartContainer.appendChild(bar);
+                        });
+                        
+                        registrationTrend.appendChild(chartContainer);
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Failed to load chart data:', error);
+            });
+    }
+    
+    // Call the function to update charts
+    updateChartsWithRealData();
+    
+    // Settings modal functionality
+    const settingsLink = document.querySelector('.sidebar-item[data-tab="settings"]');
+    const settingsModal = document.getElementById('settingsModal');
+    const closeSettingsModal = document.getElementById('closeSettingsModal');
+    const cancelSettingsBtn = document.getElementById('cancelSettingsBtn');
+    const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+    const settingsTabs = document.querySelectorAll('.settings-tab');
+    const settingsContents = document.querySelectorAll('.settings-content');
+    
+    // Open settings modal
+    if (settingsLink) {
+        settingsLink.addEventListener('click', function(event) {
+            event.preventDefault();
+            settingsModal.classList.remove('hidden');
+        });
+    }
+    
+    // Close settings modal
+    if (closeSettingsModal) {
+        closeSettingsModal.addEventListener('click', () => {
+            settingsModal.classList.add('hidden');
+        });
+    }
+    
+    if (cancelSettingsBtn) {
+        cancelSettingsBtn.addEventListener('click', () => {
+            settingsModal.classList.add('hidden');
+        });
+    }
+    
+    if (saveSettingsBtn) {
+        saveSettingsBtn.addEventListener('click', () => {
+            // Here you would typically save the settings to the server
+            settingsModal.classList.add('hidden');
+            showNotification('Settings saved successfully');
+        });
+    }
+    
+    // Settings tab switching
+    settingsTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.settings;
+            
+            // Update active tab
+            settingsTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            
+            // Update content
+            settingsContents.forEach(content => {
+                if (content.dataset.settings === target) {
+                    content.classList.remove('hidden');
+                    content.classList.add('active');
+                } else {
+                    content.classList.add('hidden');
+                    content.classList.remove('active');
+                }
+            });
+        });
+    });
+    
+    // Toggle switches
+    const toggles = document.querySelectorAll('input[type="checkbox"]');
+    toggles.forEach(toggle => {
+        // Set initial state of toggle dot based on checked status
+        const dot = toggle.parentElement.querySelector('.toggle__dot');
+        if (toggle.checked) {
+            dot.style.transform = 'translateX(100%)';
+            dot.style.backgroundColor = '#3b82f6';
+        } else {
+            dot.style.transform = 'translateX(0)';
+            dot.style.backgroundColor = '#6b7280';
+        }
+        
+        toggle.addEventListener('change', function() {
+            const dot = this.parentElement.querySelector('.toggle__dot');
+            if (this.checked) {
+                dot.style.transform = 'translateX(100%)';
+                dot.style.backgroundColor = '#3b82f6';
+            } else {
+                dot.style.transform = 'translateX(0)';
+                dot.style.backgroundColor = '#6b7280';
+            }
+            
+            // For demo purposes: handle specific toggle actions
+            if (this.id === 'darkModeToggle') {
+                if (this.checked) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            }
+        });
+        
+        // Make the toggle's parent label clickable to toggle the checkbox
+        toggle.parentElement.addEventListener('click', function(e) {
+            e.preventDefault();
+            const checkbox = this.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            // Trigger the change event
+            const event = new Event('change');
+            checkbox.dispatchEvent(event);
+        });
+    });
+    });
+</script>
+{% endblock %}

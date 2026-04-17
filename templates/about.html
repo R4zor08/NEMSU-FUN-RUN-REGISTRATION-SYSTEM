@@ -1,0 +1,345 @@
+{% extends 'base.html' %}
+
+{% block title %}NEMSU Fun Run - About{% endblock %}
+
+{% block head %}
+<style>
+    body {
+        background-color: #0a1122;
+        color: white;
+    }
+    
+    .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+    
+    .about-header {
+        margin-bottom: 2rem;
+    }
+    
+    .about-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    
+    .about-description {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.125rem;
+        line-height: 1.6;
+        max-width: 900px;
+        margin-bottom: 1.5rem;
+    }
+    
+    .about-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 4rem;
+        align-items: center;
+    }
+    
+    .about-content {
+        padding-right: 2rem;
+    }
+    
+    .about-image {
+        overflow: hidden;
+        border-radius: 0.5rem;
+        height: 100%;
+    }
+    
+    .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+    }
+    
+    .mission-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 4rem;
+    }
+    
+    .mission-card {
+        background-color: #0f172a;
+        border-radius: 0.5rem;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .mission-icon {
+        width: 70px;
+        height: 70px;
+        background-color: #3b82f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .mission-icon i {
+        font-size: 2rem;
+        color: white;
+    }
+    
+    .mission-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .mission-description {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.5;
+    }
+    
+    .team-section {
+        margin-bottom: 4rem;
+    }
+    
+    .team-members {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+    
+    .team-member {
+        text-align: center;
+    }
+    
+    .member-image {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 1rem;
+    }
+    
+    .member-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .member-name {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+    
+    .member-role {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .join-section {
+        background-color: rgba(255, 255, 255, 0.05);
+        padding: 3rem 2rem;
+        text-align: center;
+        border-radius: 0.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .join-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    
+    .join-description {
+        font-size: 1.125rem;
+        line-height: 1.6;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+    }
+    
+    .join-logo {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+    }
+    
+    .join-logo img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background-color: white;
+        padding: 4px;
+    }
+    
+    @media (max-width: 992px) {
+        .mission-cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .team-members {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .about-section {
+            grid-template-columns: 1fr;
+        }
+        
+        .about-content {
+            padding-right: 0;
+        }
+        
+        .mission-cards {
+            grid-template-columns: 1fr;
+        }
+        
+        .team-members {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <!-- About NEMSU Fun Run -->
+    <div class="about-header">
+        <h1 class="about-title">About NEMSU Fun Run</h1>
+    </div>
+    
+    <div class="about-section">
+        <div class="about-content">
+            <p class="about-description">
+                The NEMSU Fun Run is an annual event organized by North Eastern Mindanao State University to promote physical fitness, community engagement, and raise funds for educational scholarships.
+            </p>
+            <p class="about-description">
+                Since its inception in 2015, the NEMSU Fun Run has grown to become one of the most anticipated running events in Surigao del Sur. Each year, hundreds of participants from all walks of life join us to run for a cause and make a difference in the lives of deserving students.
+            </p>
+            <p class="about-description">
+                Our event features various distance categories to accommodate runners of all levels, from beginners to seasoned athletes. Whether you're joining the 3K fun run or challenging yourself with the 10K race, we ensure a safe, enjoyable, and memorable experience for everyone.
+            </p>
+            <p class="about-description">
+                All proceeds from the event go directly to the NEMSU Scholarship Fund, which provides educational opportunities to underprivileged but deserving students in our community.
+            </p>
+        </div>
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='images/fq6.jpg') }}" alt="NEMSU Fun Run">
+        </div>
+    </div>
+    
+    <!-- Our Mission -->
+    <h2 class="section-title">Our Mission</h2>
+    
+    <div class="mission-cards">
+        <!-- Promote Fitness -->
+        <div class="mission-card">
+            <div class="mission-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <h3 class="mission-title">Promote Fitness</h3>
+            <p class="mission-description">
+                Encourage physical activity and healthy lifestyle choices among students and the community.
+            </p>
+        </div>
+        
+        <!-- Build Community -->
+        <div class="mission-card">
+            <div class="mission-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3 class="mission-title">Build Community</h3>
+            <p class="mission-description">
+                Foster a sense of unity and camaraderie among participants, volunteers, and spectators.
+            </p>
+        </div>
+        
+        <!-- Support Education -->
+        <div class="mission-card">
+            <div class="mission-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h3 class="mission-title">Support Education</h3>
+            <p class="mission-description">
+                Raise funds for scholarships to help deserving students pursue their academic dreams.
+            </p>
+        </div>
+        
+        <!-- Inspire Excellence -->
+        <div class="mission-card">
+            <div class="mission-icon">
+                <i class="fas fa-award"></i>
+            </div>
+            <h3 class="mission-title">Inspire Excellence</h3>
+            <p class="mission-description">
+                Motivate individuals to push their limits and strive for personal achievement.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Our Team -->
+    <div class="team-section">
+        <h2 class="section-title">Our Team</h2>
+        
+        <div class="team-members">
+            <!-- Team Member 1 -->
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="{{ url_for('static', filename='images/Llanto.jpg') }}" alt="Ryan C. Llanto">
+                </div>
+                <h3 class="member-name">Ryan C. Llanto</h3>
+                <p class="member-role">Roamer</p>
+            </div>
+            
+            <!-- Team Member 2 -->
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="{{ url_for('static', filename='images/Garcia.jpg') }}" alt="Roger Jr. D. Garcia">
+                </div>
+                <h3 class="member-name">Roger Jr. D. Garcia</h3>
+                <p class="member-role">Gold Laner</p>
+            </div>
+            
+            <!-- Team Member 3 -->
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="{{ url_for('static', filename='images/Gordo.jpg') }}" alt="Kent Ivan Gordo">
+                </div>
+                <h3 class="member-name">Kent Ivan Gordo</h3>
+                <p class="member-role">Jungler</p>
+            </div>
+            
+            <!-- Team Member 4 -->
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="{{ url_for('static', filename='images/Cortes.jpg') }}" alt="Rhoda S. Cortes">
+                </div>
+                <h3 class="member-name">Rhoda S. Cortes</h3>
+                <p class="member-role">Mid Laner</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Join Us -->
+    <div class="join-section">
+        <h2 class="join-title">Join Us</h2>
+        <p class="join-description">
+            Be part of something meaningful. Register for our upcoming events, volunteer your time, or sponsor our cause. Together, we can make a difference in the lives of many students.
+        </p>
+        <div class="join-logo">
+            <img src="{{ url_for('static', filename='images/nemsu logo.jpg') }}" alt="NEMSU Logo">
+        </div>
+    </div>
+</div>
+{% endblock %} 

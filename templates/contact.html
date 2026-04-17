@@ -1,0 +1,347 @@
+{% extends 'base.html' %}
+
+{% block title %}NEMSU Fun Run - Contact{% endblock %}
+
+{% block head %}
+<style>
+    body {
+        background-color: #0a1122;
+        color: white;
+    }
+    
+    .contact-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+    
+    /* Contact Page Header */
+    .contact-header {
+        margin-bottom: 2rem;
+    }
+    
+    .contact-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-description {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+        max-width: 900px;
+        margin-bottom: 2rem;
+    }
+    
+    /* Main Contact Content Layout */
+    .contact-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+    
+    /* Contact Form Section */
+    .contact-form-section {
+        flex: 1;
+        min-width: 300px;
+    }
+    
+    .contact-form-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.375rem;
+        color: white;
+        font-size: 1rem;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 1px #3b82f6;
+    }
+    
+    textarea.form-control {
+        resize: vertical;
+        min-height: 150px;
+    }
+    
+    .submit-button {
+        display: block;
+        width: 100%;
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 0.375rem;
+        padding: 0.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    
+    .submit-button:hover {
+        background-color: #2563eb;
+    }
+    
+    /* Contact Info Section */
+    .contact-info-section {
+        flex: 1;
+        min-width: 300px;
+    }
+    
+    .contact-info-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-info-block {
+        margin-bottom: 2rem;
+    }
+    
+    .contact-info-label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        color: #3b82f6;
+        font-weight: 500;
+    }
+    
+    .contact-info-icon {
+        margin-right: 0.5rem;
+        font-size: 1.25rem;
+        width: 1.5rem;
+        text-align: center;
+    }
+    
+    .contact-info-text {
+        margin-bottom: 0.5rem;
+        line-height: 1.5;
+    }
+    
+    /* Office Hours Section */
+    .office-hours {
+        margin-bottom: 2rem;
+    }
+    
+    .office-hours-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+    }
+    
+    .hours-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .hours-table td {
+        padding: 0.5rem 0;
+    }
+    
+    .hours-table td:last-child {
+        text-align: right;
+    }
+    
+    /* Social Media Section */
+    .follow-us {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .follow-us-title {
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .social-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+    }
+    
+    .social-icon:hover {
+        background-color: #3b82f6;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        .contact-content {
+            flex-direction: column;
+        }
+        
+        .contact-form-section {
+            order: 2;
+        }
+        
+        .contact-info-section {
+            order: 1;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-container">
+    <!-- Contact Header -->
+    <div class="contact-header">
+        <h1 class="contact-title">Contact Us</h1>
+        <p class="contact-description">
+            Have questions about the NEMSU Fun Run? Want to volunteer or become a sponsor? Reach out to us and we'll get back to you as soon as possible.
+        </p>
+    </div>
+    
+    <div class="contact-content">
+        <!-- Contact Form Section -->
+        <div class="contact-form-section">
+            <h2 class="contact-form-title">Send us a message</h2>
+            <p class="contact-description">Fill out the form below and we'll respond within 24 hours.</p>
+            
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Juan Dela Cruz" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="juan@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject" class="form-label">Subject</label>
+                    <input type="text" id="subject" name="subject" class="form-control" placeholder="Question about NEMSU Fun Run" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" class="form-control" placeholder="Your message here..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-button" id="send-message-btn">Send Message</button>
+            </form>
+        </div>
+        
+        <!-- Contact Information Section -->
+        <div class="contact-info-section">
+            <h2 class="contact-info-title">Contact Information</h2>
+            <p class="contact-description">Reach out to us directly</p>
+            
+            <!-- Address Information -->
+            <div class="contact-info-block">
+                <div class="contact-info-label">
+                    <i class="fas fa-map-marker-alt contact-info-icon"></i>
+                    Address
+                </div>
+                <p class="contact-info-text">
+                    North Eastern Mindanao State University<br>
+                    Surigao del Sur, Philippines
+                </p>
+            </div>
+            
+            <!-- Phone Information -->
+            <div class="contact-info-block">
+                <div class="contact-info-label">
+                    <i class="fas fa-phone contact-info-icon"></i>
+                    Phone
+                </div>
+                <p class="contact-info-text">(+63) 945-347-7555</p>
+            </div>
+            
+            <!-- Email Information -->
+            <div class="contact-info-block">
+                <div class="contact-info-label">
+                    <i class="fas fa-envelope contact-info-icon"></i>
+                    Email
+                </div>
+                <p class="contact-info-text">funrun@nemsu.edu.ph</p>
+            </div>
+            
+            <!-- Office Hours -->
+            <div class="office-hours">
+                <h3 class="contact-info-title">Office Hours</h3>
+                <p class="office-hours-subtitle">When you can reach us</p>
+                
+                <table class="hours-table">
+                    <tr>
+                        <td>Monday - Friday</td>
+                        <td>8:00 AM - 5:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Saturday</td>
+                        <td>8:00 AM - 12:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>Closed</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- Follow Us Section -->
+            <div class="follow-us">
+                <h3 class="follow-us-title">Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Simple JavaScript for form submission feedback -->
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // In a real application, you would send the form data to the server
+    // For now, let's just show a success message
+    alert('Thank you for your message. We will get back to you soon!');
+    
+    // Reset the form
+    this.reset();
+});
+</script>
+{% endblock %} 

@@ -5,32 +5,34 @@ import { Calendar, Clock, MapPin, Footprints, Check } from 'lucide-react';
 export function Home() {
   return (
     <div className="min-h-screen">
-      <section className="relative bg-gradient-to-br from-blue-900 to-slate-900 py-20 md:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 py-20 md:py-32">
+        <div className="pointer-events-none absolute -left-20 top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl" />
+        <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl" />
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <div className="flex items-center space-x-3">
-                <img src="/images/nemsu logo.jpg" alt="NEMSU Logo" className="h-16 w-16 rounded-full" />
-                <h2 className="text-2xl font-bold">NEMSU Fun Run 2025</h2>
+              <div className="inline-flex items-center space-x-3 rounded-full border border-white/20 bg-white/5 px-4 py-2">
+                <img src="/images/nemsu logo.jpg" alt="NEMSU Logo" className="h-10 w-10 rounded-full ring-2 ring-primary/30" />
+                <h2 className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-100">NEMSU Fun Run 2025</h2>
               </div>
-              <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
+              <h1 className="text-4xl md:text-6xl font-black leading-tight tracking-tight">
                 Run for a Cause,<br />
                 Run with Purpose
               </h1>
-              <p className="text-lg text-blue-100">
+              <p className="max-w-xl text-lg text-blue-100/90">
                 Join North Eastern Mindanao State University's annual fun run event and be part of something meaningful.
               </p>
               <div className="flex gap-4">
                 <Link to="/login">
-                  <Button size="lg" className="bg-blue-500 hover:bg-blue-600">Join Now</Button>
+                  <Button size="lg" className="shadow-xl shadow-primary/35">Join Now</Button>
                 </Link>
                 <Link to="/about">
-                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">Learn More</Button>
+                  <Button size="lg" variant="outline" className="border-white/30 bg-white/5 text-white hover:bg-white/15">Learn More</Button>
                 </Link>
               </div>
             </div>
             <div className="hidden md:flex justify-center">
-              <img src="/images/home.jpg" alt="Fun Run" className="rounded-lg shadow-2xl max-w-full h-auto" />
+              <img src="/images/home.jpg" alt="Fun Run" className="rounded-2xl border border-white/15 shadow-2xl shadow-blue-900/40 max-w-full h-auto" />
             </div>
           </div>
         </div>
@@ -46,8 +48,8 @@ export function Home() {
               { icon: MapPin, title: 'Location', value: 'NEMSU Campus, Surigao del Sur' },
               { icon: Footprints, title: 'Categories', value: '3K, 5K, and 10K' },
             ].map((item, idx) => (
-              <div key={idx} className="bg-card border border-border rounded-lg p-6 text-center">
-                <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div key={idx} className="rounded-2xl border border-white/10 bg-card/90 p-6 text-center shadow-lg shadow-slate-950/40 backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1">
+                <div className="w-16 h-16 bg-blue-500/15 rounded-full flex items-center justify-center mx-auto mb-4">
                   <item.icon className="h-8 w-8 text-blue-400" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
@@ -70,8 +72,8 @@ export function Home() {
               { category: '5K', price: 450, desc: 'For casual runners looking for a challenge' },
               { category: '10K', price: 550, desc: 'For experienced runners and athletes' },
             ].map((item) => (
-              <div key={item.category} className="bg-card border border-border rounded-lg overflow-hidden">
-                <div className="bg-blue-600 p-6 text-center">
+              <div key={item.category} className="overflow-hidden rounded-2xl border border-white/10 bg-card/90 shadow-lg shadow-slate-950/40 backdrop-blur-sm">
+                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 text-center">
                   <h3 className="text-2xl font-bold text-white">{item.category} Fun Run</h3>
                 </div>
                 <div className="p-6">

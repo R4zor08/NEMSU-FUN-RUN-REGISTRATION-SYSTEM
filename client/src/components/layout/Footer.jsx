@@ -4,13 +4,13 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-slate-950/80 backdrop-blur">
       <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
             <div className="flex items-center space-x-2 mb-4">
               <img src="/images/nemsu logo.jpg" alt="NEMSU Logo" className="h-10 w-10 rounded-full ring-2 ring-primary/35" />
               <span className="text-lg font-bold">NEMSU Fun Run</span>
             </div>
-            <p className="text-sm text-muted-foreground">
+            <p className="max-w-sm text-sm text-muted-foreground">
               North Eastern Mindanao State University's annual fun run event for charity and community building.
             </p>
           </div>
@@ -33,7 +33,7 @@ export function Footer() {
             </address>
           </div>
         </div>
-        <div className="mt-8 pt-8 border-t border-white/10 text-center text-sm text-muted-foreground">
+        <div className="mt-8 border-t border-white/10 pt-8 text-center text-sm text-muted-foreground">
           <p>© 2025 NEMSU Fun Run. All rights reserved.</p>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
 export function Navbar() {
-  const { isAuthenticated, user, logout, isAdmin, isParticipant } = useAuth();
+  const { isAuthenticated, logout, isAdmin, isParticipant } = useAuth();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -19,21 +19,21 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-slate-950/70 backdrop-blur-xl supports-[backdrop-filter]:bg-slate-950/55">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-slate-950/75 backdrop-blur-xl supports-[backdrop-filter]:bg-slate-950/55">
       <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-18 items-center justify-between">
           <Link to="/" className="flex items-center space-x-3">
             <img src="/images/nemsu logo.jpg" alt="NEMSU Logo" className="h-10 w-10 rounded-full ring-2 ring-primary/35" />
             <span className="text-lg font-semibold tracking-tight md:text-xl">NEMSU Fun Run</span>
           </Link>
 
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center space-x-7">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 className={`text-sm font-medium transition-colors hover:text-white ${
-                  isActive(link.path) ? 'text-primary' : 'text-muted-foreground'
+                  isActive(link.path) ? 'text-white' : 'text-muted-foreground'
                 }`}
               >
                 {link.label}
@@ -79,7 +79,7 @@ export function Navbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-4 rounded-xl border border-white/10 bg-slate-900/70 px-4 mb-4">
+          <div className="surface-glass soft-shadow md:hidden mb-4 space-y-4 rounded-xl px-4 py-4">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -92,7 +92,7 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4 border-t border-border space-y-2">
+            <div className="space-y-2 border-t border-white/10 pt-4">
               {isAuthenticated ? (
                 <>
                   {isAdmin && (
